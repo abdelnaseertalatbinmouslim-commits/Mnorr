@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ SYSTEM BREACH IN PROGRESS ⚠️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Courier Prime', monospace;
+        }
+
+        /* حاوية الخلفية المتحركة */
+        #vanta-canvas {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* الطبقة الشفافة فوق الخلفية */
+        .main-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .terminal-container {
+            width: 90%;
+            max-width: 650px;
+            background: rgba(5, 5, 5, 0.85); 
+            border: 2px solid #ff0000; 
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.5); 
+            padding: 25px;
+            border-radius: 10px;
+            box-sizing: border-box;
+            backdrop-filter: blur(5px);
+        }
+
+        .header-text {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: #ff0000; 
+            text-shadow: 0 0 10px #ff0000;
+            border-bottom: 1px dashed #ff0000;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #ccc; 
+        }
+
+        input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #333;
+            color: #00ff33; 
+            font-family: 'Courier Prime', monospace;
+            box-sizing: border-box;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="tel"]:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #ff0000; 
+            color: #fff;
+            border: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-family: 'Courier Prime', monospace;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: #000;
+            color: #ff0000;
+            border: 1px solid #ff0000;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        #level-2 {
+            display: none;
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: #111;
+            border: 1px solid #ff0000;
+            height: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #ff0000; 
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        .counter {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .log-screen {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #333;
+            height: 220px;
+            padding: 10px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #00ff33; 
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+            white-space: nowrap;
+        }
+
+        .warning-text {
+            color: #ffbb00; 
+        }
+
+        .success-text {
+            color: #ff0000; 
+            font-weight: bold;
+            font-size: 1rem;
+            text-shadow: 0 0 5px #ff0000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="vanta-canvas"></div>
+
+    <div class="main-wrapper">
+        <div class="terminal-container">
+            
+            <div id="level-1">
+                <div class="header-text">☠️ PROTOCOL: DATA_DRAIN v6.6.6 ☠️</div>
+                
+                <div class="input-group">
+                    <label>> الضحية المستهدفة (Target_ID):</label>
+                    <input type="text" id="victim-name" placeholder="Name required..." autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <label>> نقطة الاتصال (Phone_Number):</label>
+                    <input type="tel" id="victim-phone" placeholder="01xxxxxxxxx" autocomplete="off">
+                </div>
+
+                <div class="btn-group" style="margin-top: 25px;">
+                    <p style="font-size: 0.8rem; color: #666; text-align: center;">[ WARNING: Action cannot be undone ]</p>
+                    <button class="btn" onclick="startExploit()">بدء تنفيذ الهجوم 💀</button>
+                </div>
+            </div>
+
+            <div id="level-2">
+                <div class="header-text">⚠️ INJECTING EXPLOIT... ⚠️</div>
+                
+                <div class="counter">DRAINING: <span id="percentage">0</span>%</div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" id="bar"></div>
+                </div>
+
+                <div class="log-screen" id="log-screen"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+    <script>
+        // تفعيل تكنولوجيا الـ 3D في الخلفية
+        VANTA.NET({
+          el: "#vanta-canvas",
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.00,
+          minWidth: 200.00,
+          scale: 1.00,
+          scaleMobile: 1.00,
+          color: 0xff0000,
+          backgroundColor: 0x0,
+          points: 12.00,
+          maxDistance: 22.00,
+          spacing: 16.00
+        });
+
+        // الأرقام المعتمدة المسموح للمحاكاة بالعمل معها فقط
+        const validPhones = ["01220832476", "01110269938"];
+
+        function startExploit() {
+            var name = document.getElementById('victim-name').value;
+            var phone = document.getElementById('victim-phone').value.replace(/\s+/g, ''); 
+
+            if(name === "") {
+                alert("اكتب اسم الضحية أولاً!");
+                return;
+            }
+            
+            // التحقق إذا كان الرقم مطابقاً للأرقام المحددة
+            if(!validPhones.includes(phone)) {
+                alert("ERROR: System cannot connect to this number. Please check the target ID.");
+                return;
+            }
+
+            document.getElementById('level-1').style.display = 'none';
+            document.getElementById('level-2').style.display = 'block';
+
+            runHackerSimulation(name, phone);
+        }
+
+        function runHackerSimulation(name, phone) {
+            var percentSpan = document.getElementById('percentage');
+            var progressBar = document.getElementById('bar');
+            
+            var count = 0;
+            var targetNick = name.replace(/\s+/g, '').toLowerCase();
+            
+            var logs = [
+                `[SYSTEM] Establishing stealth connection to root...`,
+                `[INFO] Target: ${name} verified.`,
+                `[INFO] Locating secure path for: ${phone}`,
+                `[!] Bypassing Android/iOS Security Patch... <span class="warning-text">Done.</span>`,
+                `[*] ACCESS GRANTED. Starting Data Drain protocol.`,
+                `>> Downloading: DEVICE_FILES (DCIM, Downloads)...`,
+                `[+] 2.4GB of files compressed and sent.`,
+                `>> Downloading: EMAIL_ACCOUNTS...`,
+                `[+] GMail found: ${targetNick}.private@gmail.com`,
+                `>> Downloading: TELEGRAM_DATA (Sessions, Media)...`,
+                `[!] Telegram Database corrupted and copied. <span class="warning-text">CRITICAL.</span>`,
+                `>> Downloading: PRIVATE_GALLERY...`,
+                `[+] 1,209 images extracted. Creating secure archive.`,
+                `>> Downloading: CONTACTS & SMS_HISTORY...`,
+                `[+] Contacts: 452. SMS: 12,890. All copied.`,
+                `[SYSTEM] Wiping exploit traces from target device...`,
+                `💀 OPERATION COMPLETE. DATA SECURED. 💀`
+            ];
+
+            var interval = setInterval(function() {
+                count++;
+                percentSpan.innerText = count;
+                progressBar.style.width = count + '%';
+
+                if (count == 3) addLog(logs[0]);
+                if (count == 10) addLog(logs[1]);
+                if (count == 18) addLog(logs[2]);
+                if (count == 25) addLog(logs[3]);
+                if (count == 32) addLog(logs[4]);
+                if (count == 40) addLog(logs[5], false, true);
+                if (count == 48) addLog(logs[6]);
+                if (count == 55) addLog(logs[7], false, true);
+                if (count == 62) addLog(logs[8]);
+                if (count == 68) addLog(logs[9], false, true);
+                if (count == 74) addLog(logs[10]);
+                if (count == 80) addLog(logs[11], false, true);
+                if (count == 86) addLog(logs[12]);
+                if (count == 91) addLog(logs[13], false, true);
+                if (count == 95) addLog(logs[14]);
+                if (count == 98) addLog(logs[15]);
+
+                if (count >= 100) {
+                    clearInterval(interval);
+                    addLog(logs[16], true);
+                }
+            }, 120);
+        }
+
+        function addLog(text, isSuccess = false, isBold = false) {
+            var logScreen = document.getElementById('log-screen');
+            var p = document.createElement('div');
+            p.className = 'log-entry';
+            if(isSuccess) p.className += ' success-text';
+            if(isBold) p.style.fontWeight = 'bold';
+            p.innerHTML = text;
+            logScreen.appendChild(p);
+            logScreen.scrollTop = logScreen.scrollHeight;
+        }
+    </script>
+</body>
+</html>
